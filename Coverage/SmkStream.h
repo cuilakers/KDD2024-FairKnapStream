@@ -157,7 +157,7 @@ Result SmkStream(double B,double eps)
             }
             if(max_solution!=-1)
             {
-                if(max_marginal>=S_array[iter].gamma&&S_array[iter].spair[max_solution].budget_feasible(u,B))
+                if(max_marginal>=S_array[iter].gamma*Groundset[u].cost&&S_array[iter].spair[max_solution].budget_feasible(u,B))
                 {
                     S_array[iter].spair[max_solution].add_element(max_marginal,u);
                 }
