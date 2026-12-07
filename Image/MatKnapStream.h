@@ -202,7 +202,7 @@ S_class MatKnapStream(double eps,double B, long long int &oracle_times)
             {
                 double marginal_gain=Gamma.alg[b].S[x].marginal_gain(u);
                 oracle_times++;
-                if(marginal_gain<Gamma.alg[b].tau)
+                if(marginal_gain<Gamma.alg[b].tau*Groundset[u].cost)
                     continue;
 
                 if(Gamma.alg[b].S[x].fair_upper(u))
@@ -218,7 +218,7 @@ S_class MatKnapStream(double eps,double B, long long int &oracle_times)
                     if(vx.first==-1)
                         continue;
                     if(marginal_gain>=alpha*vx.second) {
-                        if (Gamma.alg[b].S[x].budget_feasible(u, B)) {
+                        if (Gamma.alg[b].S[x].s_cost - Groundset[vx.first].cost + Groundset[u].cost <= B) {
                             I.emplace_back(x, false, marginal_gain, vx.first);
                         }
                     }
